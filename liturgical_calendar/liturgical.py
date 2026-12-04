@@ -257,6 +257,10 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
         elif christmas_point in range(-94, -85):
             result['ember'] = 1
 
+    # Finally add all the remaining feasts as an additional field
+    # This still needs to be filtered
+    result['possibles'] = possibles
+
     return result
 
 def main():
