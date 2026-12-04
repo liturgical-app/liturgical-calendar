@@ -61,6 +61,17 @@ TEST_CASES = [
         },
     },
     {
+        "date": "2024-02-15",
+        "description": "February 15 - Multiple feasts: Thomas Bray and Twenty-One Martyrs of Libya",
+        "expected": {
+            "season": "Lent",
+        },
+        "checks": {
+            "season": "Lent",
+            "prec": 3,
+        },
+    },
+    {
         "date": "2024-03-17",
         "description": "Saint Patrick's Day - in Lent (Lent Sunday takes precedence)",
         "expected": {

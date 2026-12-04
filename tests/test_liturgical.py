@@ -280,7 +280,6 @@ class TestEdgeCases:
 class TestMultipleFeastsSupport:
     """Tests for the multiple feasts functionality."""
 
-    @pytest.mark.skip(reason="Multiple feasts support in separate branch")
     def test_lookup_feast_returns_list(self):
         """Test that lookup_feast returns a list."""
         from liturgical_calendar.feasts import lookup_feast
@@ -288,7 +287,6 @@ class TestMultipleFeastsSupport:
         result = lookup_feast(10101)
         assert isinstance(result, list)
 
-    @pytest.mark.skip(reason="Multiple feasts support in separate branch")
     def test_lookup_feast_empty_result(self):
         """Test that lookup_feast returns empty list for non-existent dates."""
         from liturgical_calendar.feasts import lookup_feast
@@ -296,7 +294,6 @@ class TestMultipleFeastsSupport:
         result = lookup_feast(99999)
         assert result == []
 
-    @pytest.mark.skip(reason="Multiple feasts support in separate branch")
     def test_lookup_feast_single_feast(self):
         """Test that lookup_feast returns list with single feast."""
         from liturgical_calendar.feasts import lookup_feast
@@ -306,7 +303,18 @@ class TestMultipleFeastsSupport:
         assert isinstance(result[0], dict)
         assert "name" in result[0]
 
-    @pytest.mark.skip(reason="Multiple feasts support in separate branch")
+    def test_lookup_feast_multiple_feasts(self):
+        """Test that lookup_feast returns multiple feasts for dates like Feb 15."""
+        from liturgical_calendar.feasts import lookup_feast
+
+        # Feb 15 has multiple feasts: Thomas Bray and Twenty-One Martyrs of Libya
+        result = lookup_feast(10215)
+        assert len(result) >= 2
+        assert isinstance(result, list)
+        assert all(isinstance(feast, dict) for feast in result)
+        feast_names = [f.get("name") for f in result]
+        assert "Thomas Bray" in feast_names or "The Twenty-One Martyrs of Libya" in feast_names
+
     def test_lookup_feast_feast_has_type_info(self):
         """Test that feasts have type information added."""
         from liturgical_calendar.feasts import lookup_feast
