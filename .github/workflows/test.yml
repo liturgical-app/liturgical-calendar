@@ -31,16 +31,7 @@ jobs:
         run: "poetry run pylint --rcfile=.pylintrc liturgical_calendar"
       # run pytest tests
       - name: Run pytest
-        run: poetry run pytest tests/ -v --cov=liturgical_calendar --cov-report=xml
-      # upload coverage to codecov
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v4
-        with:
-          files: ./coverage.xml
-          flags: unittests
-          name: codecov-umbrella
-          fail_ci_if_error: false
-        if: matrix.python-version == '3.13'
+        run: poetry run pytest tests/ -v --cov=liturgical_calendar
 
   build:
     if: github.event_name == 'pull_request'
