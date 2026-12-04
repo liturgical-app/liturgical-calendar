@@ -29,6 +29,9 @@ jobs:
         run: poetry install
       - name: Run pylint
         run: "poetry run pylint --rcfile=.pylintrc liturgical_calendar"
+      # run pytest tests
+      - name: Run pytest
+        run: poetry run pytest tests/ -v --cov=liturgical_calendar
 
   build:
     if: github.event_name == 'pull_request'
