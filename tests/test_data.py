@@ -251,4 +251,172 @@ TEST_CASES = [
             "season": "Christmas",
         },
     },
+    {
+        "date": "2027-01-01",
+        "description": "New Year 2027 - Circumcision",
+        "expected": {
+            "name": "The Naming and Circumcision of Jesus",
+            "season": "Christmas",
+        },
+        "checks": {
+            "name": "The Naming and Circumcision of Jesus",
+            "season": "Christmas",
+            "prec": 7,
+            "colour": "white",
+        },
+    },
+    {
+        "date": "2027-01-06",
+        "description": "Epiphany 2027",
+        "expected": {
+            "name": "Epiphany",
+            "season": "Epiphany",
+        },
+        "checks": {
+            "name": "Epiphany",
+            "season": "Epiphany",
+            "prec": 9,
+        },
+    },
+    {
+        "date": "2027-02-02",
+        "description": "Presentation of Christ at the Temple 2027",
+        "expected": {
+            "name": "Presentation of Christ at the Temple",
+            "season": "Epiphany",
+        },
+        "checks": {
+            "name": "Presentation of Christ at the Temple",
+            "season": "Epiphany",
+            "prec": 9,
+            "type": "Principal Feast",
+        },
+    },
+    {
+        "date": "2027-03-10",
+        "description": "Ash Wednesday falls after Epiphany in 2027",
+        "expected": {
+            "season": "Lent",
+        },
+        "checks": {
+            "season": "Lent",
+        },
+    },
+    {
+        "date": "2027-04-18",
+        "description": "Easter 4 Sunday 2027 (Easter on 2027-04-11)",
+        "expected": {
+            "season": "Easter",
+        },
+        "checks": {
+            "season": "Easter",
+            "prec": 5,
+            "type": "Sunday",
+        },
+    },
+    {
+        "date": "2027-05-09",
+        "description": "Easter 7 Sunday 2027",
+        "expected": {
+            "season": "Easter",
+        },
+        "checks": {
+            "season": "Easter",
+            "prec": 5,
+            "type": "Sunday",
+        },
+    },
+    {
+        "date": "2027-05-30",
+        "description": "Trinity 1 Sunday 2027 (Pentecost on 2027-05-30)",
+        "expected": {
+            "season": "Trinity",
+        },
+        "checks": {
+            "season": "Trinity",
+            "prec": 5,
+            "type": "Sunday",
+        },
+    },
+    {
+        "date": "2027-06-06",
+        "description": "Trinity 2 Sunday 2027",
+        "expected": {
+            "season": "Trinity",
+        },
+        "checks": {
+            "season": "Trinity",
+            "prec": 5,
+            "type": "Sunday",
+        },
+    },
+    {
+        "date": "2027-06-29",
+        "description": "Peter and Paul, Apostles 2027",
+        "expected": {
+            "season": "Trinity",
+        },
+        "checks": {
+            "name": "Peter and Paul, Apostles",
+            "prec": 7,
+            "martyr": 1,
+        },
+    },
+    {
+        "date": "2027-08-15",
+        "description": "The Blessed Virgin Mary 2027",
+        "expected": {
+            "season": "Trinity",
+        },
+        "checks": {
+            "name": "The Blessed Virgin Mary",
+            "prec": 7,
+        },
+    },
+    {
+        "date": "2027-09-29",
+        "description": "Michael and All Angels (Michaelmas) 2027",
+        "expected": {
+            "season": "Trinity",
+        },
+        "checks": {
+            "name": "Michael and All Angels",
+            "prec": 7,
+        },
+    },
+    {
+        "date": "2027-11-01",
+        "description": "All Saints Day 2027 (falls in before Advent)",
+        "expected": {
+            "season": "before Advent",
+        },
+        "checks": {
+            "name": "All Saints",
+            "prec": 9,
+        },
+    },
+    {
+        "date": "2027-12-01",
+        "description": "Early December 2027",
+        "expected": {
+            "season": "Advent",
+        },
+        "checks": {
+            "season": "Advent",
+        },
+    },
+    {
+        "date": "2027-12-25",
+        "description": "Christmas Day 2027",
+        "expected": {
+            "name": "Christmas",
+            "season": "Christmas",
+        },
+        "checks": {
+            "name": "Christmas",
+            "season": "Christmas",
+            "prec": 9,
+            "colour": "white",
+        },
+    },
 ]
