@@ -45,6 +45,8 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
     easterm, easterd = get_easter(year)
     easterday = date_to_days(year, easterm, easterd)
 
+    # Collect possible feasts for the day.
+    # This list will be filtered as we go along.
     possibles = []
 
     # "The Church Year consists of two cycles of feasts and holy days: one is
@@ -123,14 +125,14 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
     weekno = int(weekno) if int(weekno) != 0 else None
 
     # Now, look for feasts.
-    feast_from_easter    = lookup_feast(easter_point)
-    feast_from_christmas = lookup_feast(10000+100*month+day)
+    feasts_from_easter    = lookup_feast(easter_point)
+    feasts_from_christmas = lookup_feast(10000+100*month+day)
 
-    if feast_from_easter:
-        possibles.append(feast_from_easter)
+    if feasts_from_easter:
+        possibles.extend(feasts_from_easter)
 
-    if feast_from_christmas:
-        possibles.append(feast_from_christmas)
+    if feasts_from_christmas:
+        possibles.extend(feasts_from_christmas)
 
     # Maybe transferred from yesterday.
     # Call recursively to look for yesterday feast and push to possibles
@@ -161,6 +163,7 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
             possibles.append({ 'prec': 8, 'type': 'Sunday', 'name': "Remembrance Sunday", 'colour': 'red' })
 
     # So, which event takes priority?
+    # Sort possibles by precedence, highest first. This ensures the most important feast is considered.
     possibles = sorted(possibles, key=lambda x: x['prec'], reverse=True)
 
     if transferred:
@@ -174,7 +177,7 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
         except IndexError:
             return None
 
-    # Get highest priority feast
+    # Get highest priority feast from the sorted list
     try:
         result = possibles.pop(0)
     except IndexError:
@@ -256,6 +259,14 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
         # - the Sunday nearest to 29 September (87 days before Christmas ±3 days to catch the nearest Sunday, -4 to catch Wednesday, -1 to limit to Saturday)
         elif christmas_point in range(-94, -85):
             result['ember'] = 1
+
+    # Finally add all the remaining feasts as an additional field
+    # This still needs to be filtered
+    # If today is a Principal Feast or Holy Day, no other observations are made
+    # If today is a Festival, other observations may be transferred
+    # Otherwise, include all remaining possible feasts as additional observations
+    if result['prec'] < 7:
+        result['additional'] = possibles
 
     return result
 
