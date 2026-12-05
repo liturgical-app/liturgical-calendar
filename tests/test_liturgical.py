@@ -313,7 +313,8 @@ class TestMultipleFeastsSupport:
         assert isinstance(result, list)
         assert all(isinstance(feast, dict) for feast in result)
         feast_names = [f.get("name") for f in result]
-        assert "Thomas Bray" in feast_names or "The Twenty-One Martyrs of Libya" in feast_names
+        assert "Thomas Bray" in feast_names
+        assert "The Twenty-One Martyrs of Libya" in feast_names
 
     def test_lookup_feast_feast_has_type_info(self):
         """Test that feasts have type information added."""
