@@ -6,8 +6,8 @@ tradition of the Church of England.
 
 import sys
 from datetime import datetime, date
-from .funcs import get_easter, get_advent_sunday, date_to_days, day_of_week, add_delta_days, colour_code, colour_code_rgbw, sunday_name
-from .feasts import lookup_feast
+from .funcs import get_easter, get_advent_sunday, date_to_days, day_of_week, add_delta_days, colour_code, colour_code_rgbw, sunday_name, get_sunday_occurrence
+from .feasts import lookup_feast, lookup_nth_sunday_feast
 
 ##########################################################################
 
@@ -133,6 +133,13 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
 
     if feasts_from_christmas:
         possibles.extend(feasts_from_christmas)
+
+    # Check for feasts defined as Nth Sunday of a month
+    if dayofweek == 0:  # Only check on Sundays
+        sunday_num = get_sunday_occurrence(year, month, day)
+        nth_sunday_feast = lookup_nth_sunday_feast(sunday_num, month)
+        if nth_sunday_feast:
+            possibles.append(nth_sunday_feast)
 
     # Maybe transferred from yesterday.
     # Call recursively to look for yesterday feast and push to possibles
