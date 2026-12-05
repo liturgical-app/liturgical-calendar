@@ -45,6 +45,8 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
     easterm, easterd = get_easter(year)
     easterday = date_to_days(year, easterm, easterd)
 
+    # Collect possible feasts for the day.
+    # This list will be filtered as we go along.
     possibles = []
 
     # "The Church Year consists of two cycles of feasts and holy days: one is
@@ -161,6 +163,7 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
             possibles.append({ 'prec': 8, 'type': 'Sunday', 'name': "Remembrance Sunday", 'colour': 'red' })
 
     # So, which event takes priority?
+    # Sort possibles by precedence, highest first. This ensures the most important feast is considered.
     possibles = sorted(possibles, key=lambda x: x['prec'], reverse=True)
 
     if transferred:
@@ -174,7 +177,7 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
         except IndexError:
             return None
 
-    # Get highest priority feast
+    # Get highest priority feast from the sorted list
     try:
         result = possibles.pop(0)
     except IndexError:
@@ -259,7 +262,11 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
 
     # Finally add all the remaining feasts as an additional field
     # This still needs to be filtered
-    result['possibles'] = possibles
+    # If today is a Principal Feast or Holy Day, no other observations are made
+    # If today is a Festival, other observations may be transferred
+    # Otherwise, include all remaining possible feasts as additional observations
+    if result['prec'] < 7:
+        result['additional'] = possibles
 
     return result
 
