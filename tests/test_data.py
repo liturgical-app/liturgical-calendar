@@ -159,6 +159,18 @@ TEST_CASES = [
         },
     },
     {
+        "date": "2024-09-01",
+        "description": "Festival of Creation in Christ - first Sunday of September",
+        "expected": {
+            "season": "Trinity",
+        },
+        "checks": {
+            "name": "Festival of Creation in Christ",
+            "prec": 7,
+            "type": "Festival",
+        },
+    },
+    {
         "date": "2024-09-29",
         "description": "Michael and All Angels (Michaelmas)",
         "expected": {
