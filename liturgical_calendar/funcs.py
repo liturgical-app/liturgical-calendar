@@ -211,7 +211,7 @@ def get_sunday_occurrence(year: int, month: int, day: int) -> int:
     # Check if it's a Sunday (day_of_week returns 0 for Sunday)
     if day_of_week(year, month, day) != 0:
         return None
-    
+
     # Calculate which Sunday this is in the month
     # First Sunday is days 1-7, second is 8-14, etc.
     return (day - 1) // 7 + 1

@@ -266,7 +266,7 @@ def lookup_feast(datecode):
     # Apply type information to each feast in the list
     for feast in feasts_list:
         _apply_feast_type(feast)
-    
+
     # Return the list (may be empty)
     return feasts_list
 
@@ -325,9 +325,8 @@ def lookup_nth_sunday_feast(sunday_number: int, month: int):
     nth_sunday_feasts = {
         (1, 9): {'name': 'Festival of Creation in Christ', 'url': 'https://en.wikipedia.org/wiki/Creation_Sunday', 'prec': 7},
     }
-    
+
     key = (sunday_number, month)
     feast = nth_sunday_feasts.get(key)
-    
+
     return _apply_feast_type(feast)
-    
