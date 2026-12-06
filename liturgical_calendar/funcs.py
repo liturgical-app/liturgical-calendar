@@ -188,3 +188,30 @@ def colour_code_rgbw(colour: str) -> tuple:
     }
 
     return codes.get(colour)
+
+
+def get_sunday_occurrence(year: int, month: int, day: int) -> int:
+    """
+    Return which occurrence of the day-of-week this date is in the month.
+    For example, if day is a Sunday, returns 1-5 depending on which Sunday it is.
+    
+    Parameters
+    ----------
+      year: int
+        The year
+      month: int
+        The month (1-12)
+      day: int
+        The day of the month
+    Return
+    ------
+      occurrence: int
+        The occurrence of this day-of-week in the month (1-5)
+    """
+    # Check if it's a Sunday (day_of_week returns 0 for Sunday)
+    if day_of_week(year, month, day) != 0:
+        return None
+
+    # Calculate which Sunday this is in the month
+    # First Sunday is days 1-7, second is 8-14, etc.
+    return (day - 1) // 7 + 1

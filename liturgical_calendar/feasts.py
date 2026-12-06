@@ -263,10 +263,28 @@ def lookup_feast(datecode):
     # Get the feast list from the dictionary above
     feasts_list = feasts.get(datecode, [])
 
-    # Append extra common info to each feast in the list
-    # Careful with prec=9 here as some are
-    # Principal Feasts and some are Principal Holy Days
+    # Apply type information to each feast in the list
     for feast in feasts_list:
+        _apply_feast_type(feast)
+
+    # Return the list (may be empty)
+    return feasts_list
+
+
+def _apply_feast_type(feast):
+    """
+    Apply type information to a feast dict based on its precedence.
+    
+    Parameters
+    ----------
+      feast: dict or None
+        Feast dictionary with 'prec' field
+    Return
+    ------
+      dict or None
+        Feast dictionary with type information added, or None
+    """
+    if feast:
         if feast['prec'] == 3:
             feast['type'] = 'Commemoration'
             feast['type_url'] = 'https://en.wikipedia.org/wiki/Commemoration_(Anglicanism)'
@@ -284,4 +302,31 @@ def lookup_feast(datecode):
             elif feast.get('type') == 'Principal Feast':
                 feast['type_url'] = 'https://en.wikipedia.org/wiki/Principal_Feast'
 
-    return feasts_list
+    return feast
+
+
+def lookup_nth_sunday_feast(sunday_number: int, month: int):
+    """
+    Return feast data for feasts that occur on the Nth Sunday of a given month.
+    
+    Parameters
+    ----------
+      sunday_number: int
+        The occurrence of Sunday in the month (1-5, where 1 is the first Sunday)
+      month: int
+        The month number (1-12)
+    Return
+    ------
+      dict or None
+        Feast dictionary if found, None otherwise
+    """
+    # Map of (sunday_number, month) to feast data
+    # Format: (nth_sunday, month): feast_dict
+    nth_sunday_feasts = {
+        (1, 9): {'name': 'Festival of Creation in Christ', 'url': 'https://en.wikipedia.org/wiki/Creation_Sunday', 'prec': 7},
+    }
+
+    key = (sunday_number, month)
+    feast = nth_sunday_feasts.get(key)
+
+    return _apply_feast_type(feast)
