@@ -263,10 +263,12 @@ def lookup_feast(datecode):
     # Get the feast list from the dictionary above
     feasts_list = feasts.get(datecode, [])
 
-    # Append extra common info to each feast in the list
-    # Careful with prec=9 here as some are
-    # Principal Feasts and some are Principal Holy Days
-    return _apply_feast_type(feast)
+    # Apply type information to each feast in the list
+    for feast in feasts_list:
+        _apply_feast_type(feast)
+    
+    # Return the list (may be empty)
+    return feasts_list
 
 
 def _apply_feast_type(feast):
