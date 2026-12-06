@@ -142,8 +142,9 @@ def liturgical_calendar(s_date: str, transferred: bool = False):
 
         if transferred_feast:
             transferred_feast['name'] = transferred_feast['name'] + ' (transferred)'
-            # Lesser Festivals, Commemorations, and Sundays can't be transferred
-            if transferred_feast['prec'] < 7:
+            # Only Festivals (prec=7) and Principal Feasts/Holy Days (prec=9) can be transferred
+            # Lesser Festivals (prec=4), Commemorations (prec=3), and Sundays (prec=5) cannot
+            if transferred_feast['prec'] >= 7:
                 possibles.append(transferred_feast)
 
     # Handle Sundays. Every Sunday has some designation.
